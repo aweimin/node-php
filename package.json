@@ -1,6 +1,6 @@
 {
 	"name": "node-php-x",
-	"version": "9.3.1",
+	"version": "9.3.2",
 	"description": "",
 	"phpVersion": "8.3.37",
 	"type": "module",
@@ -43,6 +43,6 @@
 		"prettier": "3.10.1"
 	},
 	"optionalDependencies": {
-		"@node-php-x/win32-x64": "^8.3.5"
+		"@node-php-x/win32-x64": "^8.3.6"
 	}
 }
