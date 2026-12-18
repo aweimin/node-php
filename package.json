@@ -40,7 +40,7 @@
 		"url": "git+https://github.com/aweimin/node-php.git"
 	},
 	"devDependencies": {
-		"prettier": "3.10.1"
+		"prettier": "3.10.3"
 	},
 	"optionalDependencies": {
 		"@node-php-x/win32-x64": "^8.3.8"
