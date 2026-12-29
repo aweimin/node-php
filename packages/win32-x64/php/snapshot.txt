@@ -1,9 +1,9 @@
 This snapshot was automatically generated on
-Wed, 16 Dec 2026 00:28:03 +0000
+Wed, 02 Nov 2022 16:24:05 +0000
 
-Version: 8.3.38
+Version: 7.4.33
 Branch: HEAD
-Build: D:\a\php-windows-builder-security\obj\Release_TS
+Build: C:\php-snap-build\php74\vc15\x64\obj\Release_TS
 
 Built-in Extensions
 ===========================
@@ -18,13 +18,13 @@ iconv
 json
 SPL
 pcre
-random
 readline
 Reflection
 session
 standard
 mysqlnd
 tokenizer
+zip
 zlib
 libxml
 dom
@@ -32,6 +32,7 @@ PDO
 openssl
 SimpleXML
 xml
+wddx
 xmlreader
 xmlwriter
 curl
@@ -40,43 +41,36 @@ sqlite3
 Phar
 mbstring
 mysqli
-zip
 
 
 Dependency information:
+Module: php7ts.dll
+===========================
+	imagehlp.dll
+
 Module: php_curl.dll
 ===========================
-	libcrypto-3-x64.dll
-	libssl-3-x64.dll
+	libcrypto-1_1-x64.dll
+	libssl-1_1-x64.dll
 	libssh2.dll
 	nghttp2.dll
-	brotlidec.dll
 
-Module: libssl-3-x64.dll
+Module: libssl-1_1-x64.dll
 ===========================
-	libcrypto-3-x64.dll
+	libcrypto-1_1-x64.dll
 
 Module: libssh2.dll
 ===========================
-	libcrypto-3-x64.dll
-
-Module: brotlidec.dll
-===========================
-	brotlicommon.dll
+	libcrypto-1_1-x64.dll
 
 Module: php_enchant.dll
 ===========================
-	libenchant2.dll
+	libenchant.dll
 
-Module: libenchant2.dll
+Module: libenchant.dll
 ===========================
 	glib-2.dll
-	gobject-2.dll
 	gmodule-2.dll
-
-Module: gobject-2.dll
-===========================
-	glib-2.dll
 
 Module: gmodule-2.dll
 ===========================
@@ -84,46 +78,38 @@ Module: gmodule-2.dll
 
 Module: php_ftp.dll
 ===========================
-	libcrypto-3-x64.dll
-	libssl-3-x64.dll
+	libcrypto-1_1-x64.dll
+	libssl-1_1-x64.dll
 
 Module: php_intl.dll
 ===========================
-	icuin72.dll
-	icuio72.dll
-	icuuc72.dll
-	vcruntime140_1.dll
+	icuuc66.dll
+	icuin66.dll
+	icuio66.dll
 
-Module: icuin72.dll
+Module: icuuc66.dll
 ===========================
-	icuuc72.dll
-	vcruntime140_1.dll
+	icudt66.dll
 
-Module: icuuc72.dll
+Module: icuin66.dll
 ===========================
-	icudt72.dll
-	vcruntime140_1.dll
+	icuuc66.dll
 
-Module: icuio72.dll
+Module: icuio66.dll
 ===========================
-	icuuc72.dll
-	icuin72.dll
-	vcruntime140_1.dll
+	icuuc66.dll
+	icuin66.dll
 
 Module: php_ldap.dll
 ===========================
 	libsasl.dll
-	libcrypto-3-x64.dll
-	libssl-3-x64.dll
-
-Module: libsasl.dll
-===========================
-	libcrypto-3-x64.dll
+	libcrypto-1_1-x64.dll
+	libssl-1_1-x64.dll
 
 Module: php_openssl.dll
 ===========================
-	libcrypto-3-x64.dll
-	libssl-3-x64.dll
+	libcrypto-1_1-x64.dll
+	libssl-1_1-x64.dll
 
 Module: php_pgsql.dll
 ===========================
@@ -131,12 +117,12 @@ Module: php_pgsql.dll
 
 Module: libpq.dll
 ===========================
-	libssl-3-x64.dll
-	libcrypto-3-x64.dll
+	libssl-1_1-x64.dll
+	libcrypto-1_1-x64.dll
 
 Module: php_snmp.dll
 ===========================
-	libcrypto-3-x64.dll
+	libcrypto-1_1-x64.dll
 
 Module: php_sodium.dll
 ===========================
