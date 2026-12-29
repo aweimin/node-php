@@ -57,6 +57,8 @@ jobs:
 
             # 6. Publish platform packages first (so the main package resolves them)
             # 若版本已存在则跳过（例如重试流程时子包已发布成功），避免重复发布报错
+            # 若版本低于线上 latest（如 PHP 7.4 分支发 7.4.0 < 8.3.8），npm 会拒绝低版本默认占用 latest，
+            # 此时改用 --tag next 发布，保持 latest 指向主线版本
             - name: Publish win32-x64 binary package
               working-directory: packages/win32-x64
               run: |
@@ -64,6 +66,23 @@ jobs:
                   NAME=$(node -p "require('./package.json').name")
                   if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
                     echo "$NAME@$VERSION already published, skipping"
+                    exit 0
+                  fi
+                  LATEST=$(npm view "$NAME" dist-tags.latest 2>/dev/null || echo "")
+                  BELOW_LATEST=$(node -e '
+                    const parse = v => (v || "").split(".").map(n => parseInt(n, 10) || 0);
+                    if (!process.argv[1]) { console.log("no"); process.exit(0); }
+                    const latest = parse(process.argv[1]);
+                    const next = parse(process.argv[2]);
+                    let cmp = 0;
+                    for (let i = 0; i < 3; i++) {
+                      if (next[i] !== latest[i]) { cmp = next[i] > latest[i] ? 1 : -1; break; }
+                    }
+                    console.log(cmp < 0 ? "yes" : "no");
+                  ' "$LATEST" "$VERSION")
+                  if [ "$BELOW_LATEST" = "yes" ]; then
+                    echo "version $VERSION is below latest $LATEST, publishing with --tag next"
+                    npm publish --provenance --access public --tag next
                   else
                     npm publish --provenance --access public
                   fi
