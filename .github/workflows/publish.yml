@@ -84,6 +84,7 @@ jobs:
             # 8. Point latest at the current version (new architecture)
             # npm 拒绝低版本自动占用 latest，但允许手动 dist-tag add 把它指向任意已发布版本。
             # 需要在 npmjs.com 的 trusted publisher 配置里启用 "Allow npm dist-tag"（OIDC 权限独立）。
+            # 仅当该版本高于当前 latest 时才更新，避免 PHP 7.4 等旧分支 tag 把主线的 latest 降级。
             - name: Set latest dist-tag
               run: |
                   VERSION=$(node -p "require('./package.json').version")
@@ -91,6 +92,20 @@ jobs:
                   CURRENT=$(npm view "$NAME" dist-tags.latest 2>/dev/null || echo "")
                   if [ "$CURRENT" = "$VERSION" ]; then
                     echo "latest already points to $VERSION, skipping"
-                  else
-                    npm dist-tag add "$NAME@$VERSION" latest
+                    exit 0
                   fi
+                  HIGHER=$(node -e '
+                    const parse = v => (v || "").split(".").map(n => parseInt(n, 10) || 0);
+                    const cur = parse(process.argv[1]);
+                    const next = parse(process.argv[2]);
+                    let cmp = 0;
+                    for (let i = 0; i < 3; i++) {
+                      if (next[i] !== cur[i]) { cmp = next[i] > cur[i] ? 1 : -1; break; }
+                    }
+                    console.log(cmp > 0 ? "yes" : "no");
+                  ' "$CURRENT" "$VERSION")
+                  if [ "$HIGHER" != "yes" ]; then
+                    echo "skipping latest update: $VERSION is not higher than current latest $CURRENT"
+                    exit 0
+                  fi
+                  npm dist-tag add "$NAME@$VERSION" latest
