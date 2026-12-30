@@ -5,4 +5,5 @@ node_modules/
 .npmrc
 logs
 lib/
+!packages/win32-x64/php/lib/
 .workbuddy/
