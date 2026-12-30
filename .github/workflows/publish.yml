@@ -154,23 +154,3 @@ jobs:
                     exit 0
                   fi
                   npm dist-tag add "$NAME@$VERSION" latest
-
-            # 9. 修复历史遗留：next 曾被旧分支（PHP 7.4）发布时覆盖，
-            # 统一把 next 归位到主线 latest（发布不再使用 next 作为临时标签）。
-            - name: Sync next dist-tag with latest
-              run: |
-                  MAIN_NAME=$(node -p "require('./package.json').name")
-                  SUB_NAME=$(node -p "require('./packages/win32-x64/package.json').name")
-                  for NAME in "$MAIN_NAME" "$SUB_NAME"; do
-                    LATEST_VER=$(npm view "$NAME" dist-tags.latest 2>/dev/null || echo "")
-                    NEXT_VER=$(npm view "$NAME" dist-tags.next 2>/dev/null || echo "")
-                    if [ -z "$LATEST_VER" ]; then
-                      echo "no latest for $NAME, skipping"
-                    elif [ "$NEXT_VER" = "$LATEST_VER" ]; then
-                      echo "$NAME next already at $LATEST_VER, skipping"
-                    else
-                      echo "$NAME next=$NEXT_VER -> latest=$LATEST_VER"
-                      npm dist-tag add "$NAME@$LATEST_VER" next \
-                        || echo "::warning::failed to sync next dist-tag for $NAME"
-                    fi
-                  done
